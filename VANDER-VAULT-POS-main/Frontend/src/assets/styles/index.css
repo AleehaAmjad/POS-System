@@ -1,0 +1,17 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* your color variables */
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+    font-family: Arial, sans-serif;
+  }
+}

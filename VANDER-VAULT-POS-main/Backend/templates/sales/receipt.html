@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Receipt #{{ sale.id }}</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; padding: 24px; max-width: 480px; margin: 0 auto; color: #111; }
+    h1 { font-size: 1.25rem; margin: 0 0 8px; }
+    .muted { color: #64748b; font-size: 0.875rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.875rem; }
+    th, td { border: 1px solid #e2e8f0; padding: 8px; text-align: left; }
+    th { background: #f8fafc; }
+    .totals { margin-top: 16px; font-size: 0.9rem; }
+    .totals div { display: flex; justify-content: space-between; padding: 4px 0; }
+    .grand { font-weight: 700; font-size: 1.1rem; border-top: 2px solid #111; margin-top: 8px; padding-top: 8px; }
+    @media print { body { padding: 0; } }
+  </style>
+</head>
+<body>
+  <h1>{{ store.name }}</h1>
+  {% if store.legal_name %}<p class="muted">{{ store.legal_name }}</p>{% endif %}
+  {% if store.address %}<p class="muted">{{ store.address }}</p>{% endif %}
+  {% if store.phone %}<p class="muted">Tel: {{ store.phone }}</p>{% endif %}
+  {% if store.tax_id %}<p class="muted">Tax ID: {{ store.tax_id }}</p>{% endif %}
+
+  <p style="margin-top:20px"><strong>Sales receipt</strong></p>
+  <p class="muted">Transaction ID: {{ sale.transaction_public_id }}</p>
+  <p class="muted">Date: {{ sale.created_at }}</p>
+  <p class="muted">Customer: {{ sale.customer_name }}</p>
+  <p class="muted">Payment: {{ sale.payment_method }}</p>
+
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Qty</th><th>Price</th><th>Line</th></tr>
+    </thead>
+    <tbody>
+      {% for line in lines %}
+      <tr>
+        <td>{{ line.name }}</td>
+        <td>{{ line.quantity }}</td>
+        <td>{{ line.price }}</td>
+        <td>{{ line.line_total }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div><span>Subtotal</span><span>{{ subtotal }}</span></div>
+    <div><span>Tax</span><span>{{ tax }}</span></div>
+    <div class="grand"><span>Total</span><span>{{ total }}</span></div>
+  </div>
+
+  <script>window.onload = function () { window.print(); };</script>
+</body>
+</html>

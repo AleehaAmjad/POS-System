@@ -1,0 +1,53 @@
+import apiClient from '@/api/apiClient';
+import { User, UserRole } from '@/context/AuthContext';
+
+export interface AuthResponse {
+  user: User;
+  token: string;
+}
+
+export const login = async (username: string, password: string): Promise<AuthResponse> => {
+  const response = await apiClient.post('users/login/', { username, password });
+  const { access } = response.data;
+  
+  // Save token for apiClient interceptor
+  localStorage.setItem('token', access);
+  
+  // Fetch user data
+  const userResponse = await apiClient.get('users/me/', {
+    headers: { Authorization: `Bearer ${access}` }
+  });
+  
+  const userData = userResponse.data;
+  const user: User = {
+    id: userData.id.toString(),
+    name: `${userData.first_name} ${userData.last_name}`.trim() || userData.username,
+    email: userData.email,
+    role: userData.role as UserRole,
+    avatar: userData.profile_image
+  };
+  
+  return { user, token: access };
+};
+
+export const register = async (
+  name: string,
+  email: string,
+  password: string,
+  role: UserRole,
+): Promise<AuthResponse> => {
+  const names = name.split(' ');
+  const first_name = names[0];
+  const last_name = names.slice(1).join(' ');
+
+  await apiClient.post('users/register/', {
+    username: email,
+    email,
+    password,
+    first_name,
+    last_name,
+    role
+  });
+
+  return login(email, password);
+};

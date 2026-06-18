@@ -1,0 +1,30 @@
+# Python (Backend)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+db.sqlite3
+*.pyc
+.env
+.DS_Store
+
+# Node (Frontend)
+node_modules/
+dist/
+.next/
+.env.local
+.env.*.local
+npm-debug.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
